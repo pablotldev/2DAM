@@ -2,9 +2,9 @@
 
 Repositorio de seguimiento de las prácticas de **2º de DAM (Desarrollo de Aplicaciones Multiplataforma)**.
 
-Cada carpeta corresponde a una asignatura. Dentro, el material está separado por trimestre y por práctica. Ahora mismo solo hay contenido del **primer trimestre**, que sigue en curso.
+Cada carpeta corresponde a una asignatura. Dentro, el material está separado por trimestre y por práctica. El **primer trimestre** sigue en curso y ya he empezado el **segundo trimestre**: estoy empezando a estudiar **hilos en PSP**.
 
-> Última revisión del README: **21/11/2026**.
+> Última revisión del README: **28/11/2026**.
 
 ---
 
@@ -13,7 +13,7 @@ Cada carpeta corresponde a una asignatura. Dentro, el material está separado po
 | Asignatura                                                   | Carpeta                                          | Contenido                                                                                          |
 | ------------------------------------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
 | Acceso a Datos                                               | [`AccesoDatos/`](AccesoDatos/)                   | Ficheros, CSV, binarios, serialización, XML/XSLT, JSON, JDBC/MySQL, simulacros y examen de la 1ª evaluación |
-| Programación de Servicios y Procesos                         | [`PSP/`](PSP/)                                   | Repaso de Java, hilos, procesos, `ProcessBuilder`, interoperabilidad con Rust y actividad 1.3      |
+| Programación de Servicios y Procesos                         | [`PSP/`](PSP/)                                   | Repaso de Java, hilos, procesos, `ProcessBuilder`, interoperabilidad con Rust, actividad 1.3 y primeros ejercicios de hilos |
 | Desarrollo de Interfaces                                     | [`DesarrolloInterfaces/`](DesarrolloInterfaces/) | Cuatro proyectos Maven con JavaFX                                                                  |
 | Programación Multimedia y Dispositivos Móviles (PMDM)        | [`PMSM/`](PMSM/)                                 | Kotlin: clases, encapsulación, herencia, interfaces y proyectos Gradle                            |
 
@@ -56,13 +56,15 @@ Cada carpeta corresponde a una asignatura. Dentro, el material está separado po
 │   ├── ejercicios/                      Proyecto Gradle (Kotlin 2.2.21, JVM 21)
 │   └── prueba/                          Proyecto Gradle de pruebas (Kotlin 2.3.20, JVM 25)
 ├── PSP/
-│   └── Primer Trimestre/
-│       ├── RepasoJava/                  POO, herencia y primeros procesos
-│       ├── ProgramacionMultihilo/       Ejercicio Tic/Tac con hilos
-│       ├── HilosRaton/                  Ratón: versión con hilo y versión multihilo
-│       ├── EjerciciosProcesosI/         ProcessBuilder + binarios en Rust (Cargo)
-│       ├── EjerciciosProcesosII/        Ejercicios de procesos (en curso)
-│       └── Torrecilla_Pablo_A1_3/       Actividad 1.3 + Javadoc generado
+│   ├── Primer Trimestre/
+│   │   ├── RepasoJava/                  POO, herencia y primeros procesos
+│   │   ├── ProgramacionMultihilo/       Ejercicio Tic/Tac con hilos
+│   │   ├── HilosRaton/                  Ratón: versión con hilo y versión multihilo
+│   │   ├── EjerciciosProcesosI/         ProcessBuilder + binarios en Rust (Cargo)
+│   │   ├── EjerciciosProcesosII/        Ejercicios de procesos (en curso)
+│   │   └── Torrecilla_Pablo_A1_3/       Actividad 1.3 + Javadoc generado
+│   └── Segundo Trimestre/
+│       └── Ejercicios-I-Hilos/          Primeros ejercicios de hilos (en curso)
 ├── .github/modernize/java-upgrade/      Hooks de la herramienta de actualización de Java
 ├── .vscode/                             Configuración y tarea para generar Javadoc
 ├── .gitignore
@@ -184,6 +186,29 @@ Los lanzadores `Launcher_rs` compilan el binario y ejecutan `target\release\rand
 ### Actividad 1.3
 
 `Torrecilla_Pablo_A1_3` contiene la actividad de hilos y la documentación Javadoc generada en `docs/`.
+
+### Segundo trimestre: hilos
+
+En `Segundo Trimestre/Ejercicios-I-Hilos` estoy empezando a estudiar hilos en Java. Son ejercicios sin build system, agrupados por tema:
+
+| Ejercicio    | Contenido                                        |
+| ------------ | ------------------------------------------------ |
+| `ejercicio1` | Crear un hilo con `Thread` y recorrer un `for`   |
+| `ejercicio2` | Varios hilos a la vez                            |
+| `ejercicio3` | Tic/Tac con dos hilos                            |
+| `ejercicio4` | Hilos con `Runnable`                             |
+| `ejercicio5` | Sincronización con `join`                        |
+| `ejercicio6` | Hilos pares e impares con `Thread` y `Runnable`  |
+
+Para ejecutar un ejercicio:
+
+```powershell
+cd "PSP\Segundo Trimestre\Ejercicios-I-Hilos"
+javac -d bin src\ejercicio1\*.java
+java -cp bin ejercicio1.DentroFuera
+```
+
+Cambia la carpeta y la clase `main` según el ejercicio.
 
 ---
 
