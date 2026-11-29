@@ -2,9 +2,9 @@
 
 Repositorio de seguimiento de las prácticas de **2º de DAM (Desarrollo de Aplicaciones Multiplataforma)**.
 
-Cada carpeta corresponde a una asignatura. Dentro, el material está separado por trimestre y por práctica. El **primer trimestre** sigue en curso y ya he empezado el **segundo trimestre**: estoy empezando a estudiar **hilos en PSP**.
+Cada carpeta corresponde a una asignatura. Dentro, el material está separado por trimestre y por práctica. El **primer trimestre** está terminado y ya he empezado el **segundo trimestre**: estoy empezando a estudiar **hilos en PSP**.
 
-> Última revisión del README: **28/11/2026**.
+> Última revisión del README: **29/11/2026**.
 
 ---
 
