@@ -44,6 +44,25 @@ Register-ArgumentCompleter -CommandName c -ParameterName destino -ScriptBlock {
 
 } 
 
+function commitd {
+    param([string[]]$Asignaturas)
+    $fecha = Get-Date -Format 'dd/MM/yyyy'
+
+    if (-not $Asignaturas) {
+        # Carpeta -> abreviatura que usas en el commit (ajusta a tu gusto)
+        $mapa = @{ PSP='PSP'; PMSM='PMSM'; DesarrolloInterfaces='DI'; AccesoDatos='AD' }
+        git add -A
+        $Asignaturas = git diff --cached --name-only |
+            ForEach-Object { ($_ -split '/')[0] } |
+            Sort-Object -Unique |
+            Where-Object { $mapa.ContainsKey($_) } |
+            ForEach-Object { $mapa[$_] }
+    }
+
+    if (-not $Asignaturas) { Write-Host "No detecto asignatura; usa: commitd PSP"; return }
+    git commit -m "$fecha - $($Asignaturas -join ', ')"
+}
+
 function p { g && c . && pnpm dev }
 
 function m { mvn @args }
