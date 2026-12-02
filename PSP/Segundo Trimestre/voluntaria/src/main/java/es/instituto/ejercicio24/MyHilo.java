@@ -40,7 +40,7 @@ public class MyHilo extends Thread {
 		try {
 			while (!terminar) {
 				contador++;
-				System.out.println(Colors.BLUE + "Contador: " + Colors.PURPLE + contador);
+				System.out.println(Colors.GREEN + "Contador: " + Colors.PURPLE + contador);
 				Thread.sleep(1000);
 				suspender.esperandoParaReanudar(); //comprobar
 			}

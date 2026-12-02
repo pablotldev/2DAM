@@ -10,11 +10,12 @@ public class Main {
 
   public static void main(String[] args) {
     MyHilo hilo = new MyHilo();
-    boolean execute = false;
+    boolean execute = false, running = false;
     String opt;
     try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
       do {
         System.out.println(Colors.BRIGHT_BLUE);
+        System.out.println("En cualquier momento, introduce:");
         System.out.println("S para suspender el hilo");
         System.out.println("R para reanudar el hilo");
         System.out.println("* para finalizar");
@@ -27,13 +28,21 @@ public class Main {
         }
 
         if (opt.equalsIgnoreCase("S")) {
-          hilo.Suspende();
-          System.out.println(Colors.PURPLE + "> Hilo suspendido");
+          if (running) {
+            hilo.Suspende();
+            System.out.println(Colors.PURPLE + "> Hilo suspendido");
+          } else {
+            System.out.println(Colors.PURPLE + "> El hilo ya está suspendido");
+          }
         }
 
         if (opt.equalsIgnoreCase("R")) {
-          hilo.Reanuda();
-          System.out.println(Colors.PURPLE + "> Hilo reanudado");
+          if (!running) {
+            hilo.Reanuda();
+            System.out.println(Colors.PURPLE + "> Hilo reanudado");
+          } else {
+            System.out.println(Colors.PURPLE + "> El hilo ya está reanudado");
+          }
         }
       } while (!opt.equals("*"));
 
