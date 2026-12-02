@@ -61,7 +61,14 @@ function gc {
     }
 
     if (-not $Asignaturas) { Write-Host "No detecto asignatura; usa: gc PSP"; return }
+
     git commit -m "$fecha - $($Asignaturas -join ', ')"
+    if ($LASTEXITCODE -ne 0) { return }
+
+    git pull --rebase
+    if ($LASTEXITCODE -ne 0) { return }
+
+    git push
 }
 
 function p { g && c . && pnpm dev }
