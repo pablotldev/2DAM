@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"es.dam.ud3.clientes"},{"l":"es.dam.ud3.clientes.model"},{"l":"es.dam.ud3.clientes.utils"}];updateSearchResults();

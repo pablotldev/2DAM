@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html","k":"18"},{"p":"es.dam.ud3.clientes.model","l":"Cliente"},{"p":"es.dam.ud3.clientes.utils","l":"Colors"},{"p":"es.dam.ud3.clientes","l":"PruebaA3"}];updateSearchResults();
