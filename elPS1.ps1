@@ -47,30 +47,44 @@ Register-ArgumentCompleter -CommandName c -ParameterName destino -ScriptBlock {
 #! HACER 'Remove-Item Alias:gc -Force' antes de implementar el comando
 Remove-Item Alias:gc -Force -ErrorAction SilentlyContinue
 function gc {
-    param([string[]]$Asignaturas)
+    param(
+        [Parameter(ValueFromRemainingArguments = $true)]
+        [string[]]$Argumentos
+    )
+
     $fecha = Get-Date -Format 'dd\/MM\/yyyy'
+    $flags = @($Argumentos | Where-Object { $_ -like '-*' -and $_ -notin @('-m', '--message') })
+    $mensajes = @($Argumentos | Where-Object { $_ -notlike '-*' })
 
     git add -A
 
-    if (-not $Asignaturas) {
-        # Carpeta -> abreviatura que usas en el commit (ajusta a tu gusto)
-        $mapa = @{ PSP='PSP'; PMSM='PMSM'; DesarrolloInterfaces='DI'; AccesoDatos='AD' }
-        $Asignaturas = git diff --cached --name-only |
-            ForEach-Object { ($_ -split '/')[0] } |
-            Sort-Object -Unique |
-            Where-Object { $mapa.ContainsKey($_) } |
-            ForEach-Object { $mapa[$_] }
+    if ($flags -contains '--no-edit') {
+        git commit @flags
+    } else {
+        if (-not $mensajes) {
+            # Carpeta -> abreviatura que usas en el commit (ajusta a tu gusto)
+            $mapa = @{ PSP='PSP'; PMSM='PMSM'; DesarrolloInterfaces='DI'; AccesoDatos='AD' }
+            $mensajes = @(git diff --cached --name-only |
+                ForEach-Object { ($_ -split '/')[0] } |
+                Sort-Object -Unique |
+                Where-Object { $mapa.ContainsKey($_) } |
+                ForEach-Object { $mapa[$_] })
+        }
+
+        if (-not $mensajes) { $mensajes = @('General') }
+
+        git commit @flags -m "$fecha - $($mensajes -join ', ')"
     }
 
-    if (-not $Asignaturas) { $Asignaturas = @('General') }
-
-    git commit -m "$fecha - $($Asignaturas -join ', ')"
     if ($LASTEXITCODE -ne 0) { return }
 
-    git pull --rebase
-    if ($LASTEXITCODE -ne 0) { return }
-
-    git push
+    if ($flags -contains '--amend') {
+        git push --force-with-lease
+    } else {
+        git pull --rebase
+        if ($LASTEXITCODE -ne 0) { return }
+        git push
+    }
 }
 
 function p { g && c . && pnpm dev }
