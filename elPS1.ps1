@@ -45,14 +45,16 @@ Register-ArgumentCompleter -CommandName c -ParameterName destino -ScriptBlock {
 } 
 
 #! HACER 'Remove-Item Alias:gc -Force' antes de implementar el comando
+Remove-Item Alias:gc -Force -ErrorAction SilentlyContinue
 function gc {
     param([string[]]$Asignaturas)
-    $fecha = Get-Date -Format 'dd/MM/yyyy'
+    $fecha = Get-Date -Format 'dd\/MM\/yyyy'
+
+    git add -A
 
     if (-not $Asignaturas) {
         # Carpeta -> abreviatura que usas en el commit (ajusta a tu gusto)
         $mapa = @{ PSP='PSP'; PMSM='PMSM'; DesarrolloInterfaces='DI'; AccesoDatos='AD' }
-        git add -A
         $Asignaturas = git diff --cached --name-only |
             ForEach-Object { ($_ -split '/')[0] } |
             Sort-Object -Unique |
@@ -60,7 +62,7 @@ function gc {
             ForEach-Object { $mapa[$_] }
     }
 
-    if (-not $Asignaturas) { Write-Host "No detecto asignatura; usa: gc PSP"; return }
+    if (-not $Asignaturas) { $Asignaturas = @('General') }
 
     git commit -m "$fecha - $($Asignaturas -join ', ')"
     if ($LASTEXITCODE -ne 0) { return }
