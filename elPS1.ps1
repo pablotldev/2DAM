@@ -44,7 +44,7 @@ Register-ArgumentCompleter -CommandName c -ParameterName destino -ScriptBlock {
 
 } 
 
-#! HACER 'Remove-Item Alias:gc -Force' antes de implementar el comando
+#! 'Remove-Item Alias:gc -Force' antes de implementar el comando para eliminar el alias de powershell de Get-Content
 Remove-Item Alias:gc -Force -ErrorAction SilentlyContinue
 function gc {
     param(
