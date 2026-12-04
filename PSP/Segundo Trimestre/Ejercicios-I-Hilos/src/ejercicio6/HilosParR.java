@@ -2,7 +2,7 @@ package ejercicio6;
 
 import utils.Colors;
 
-public class HilosParR extends Thread {
+public class HilosParR implements Runnable {
 
   public HilosParR() {
   }
