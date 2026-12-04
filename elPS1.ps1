@@ -52,20 +52,20 @@ function gc {
         [string[]]$Argumentos
     )
 
-    $fecha = Get-Date -Format 'dd\/MM\/yyyy'
-    $flags = @($Argumentos | Where-Object { $_ -like '-*' -and $_ -notin @('-m', '--message') })
-    $mensajes = @($Argumentos | Where-Object { $_ -notlike '-*' })
-
     if (-not (Get-Command gum -ErrorAction SilentlyContinue)) {
         Write-Host "No encuentro gum. Instalalo con: winget install charmbracelet.gum" -ForegroundColor Red
         return
     }
 
-    git add -A
+    $fecha = Get-Date -Format 'dd\/MM\/yyyy'
+    $flags = @($Argumentos | Where-Object { $_ -like '-*' -and $_ -notin @('-m', '--message') })
+    $mensajes = @($Argumentos | Where-Object { $_ -notlike '-*' })
 
-    if ($flags -contains '--no-edit') {
-        git commit @flags
-    } else {
+    git add -A
+    if ($LASTEXITCODE -ne 0) { return }
+
+    $msg = $null
+    if ($flags -notcontains '--no-edit') {
         if (-not $mensajes) {
             # Carpeta -> abreviatura que usas en el commit (ajusta a tu gusto)
             $mapa = @{ PSP='PSP'; PMSM='PMSM'; DesarrolloInterfaces='DI'; AccesoDatos='AD' }
@@ -75,21 +75,33 @@ function gc {
                 Where-Object { $mapa.ContainsKey($_) } |
                 ForEach-Object { $mapa[$_] })
         }
-
         if (-not $mensajes) { $mensajes = @('General') }
-
-        git commit @flags -m "$fecha - $($mensajes -join ', ')"
+        $msg = "$fecha - $($mensajes -join ', ')"
     }
 
+    git status --short
+    $pregunta = if ($msg) { "Commit '$msg' y push?" } else { "Commit sin cambiar el mensaje y push?" }
+    gum confirm $pregunta
+    if ($LASTEXITCODE -ne 0) { return }
+
+    if ($msg) {
+        gum spin --show-error --title "Haciendo commit..." -- git commit @flags -m $msg
+    } else {
+        gum spin --show-error --title "Haciendo commit..." -- git commit @flags
+    }
     if ($LASTEXITCODE -ne 0) { return }
 
     if ($flags -contains '--amend') {
-        git push --force-with-lease
+        gum spin --show-error --spinner moon --title "Push forzado (with lease)..." -- git push --force-with-lease
     } else {
-        git pull --rebase
+        gum spin --show-error --spinner globe --title "Haciendo pull..." -- git pull --rebase
         if ($LASTEXITCODE -ne 0) { return }
-        git push
+        gum spin --show-error --spinner moon --title "Haciendo push..." -- git push
     }
+    if ($LASTEXITCODE -ne 0) { return }
+
+    $resumen = @(git show --shortstat --format='%h  %s' HEAD | Where-Object { $_ })
+    gum style --border rounded --border-foreground 212 --padding "0 2" @resumen
 }
 
 function p { g && c . && pnpm dev }
