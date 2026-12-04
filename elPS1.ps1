@@ -56,6 +56,11 @@ function gc {
     $flags = @($Argumentos | Where-Object { $_ -like '-*' -and $_ -notin @('-m', '--message') })
     $mensajes = @($Argumentos | Where-Object { $_ -notlike '-*' })
 
+    if (-not (Get-Command gum -ErrorAction SilentlyContinue)) {
+        Write-Host "No encuentro gum. Instalalo con: winget install charmbracelet.gum" -ForegroundColor Red
+        return
+    }
+
     git add -A
 
     if ($flags -contains '--no-edit') {
