@@ -81,7 +81,8 @@ function gc {
 
     git status --short
     $pregunta = if ($msg) { "Commit '$msg' y push?" } else { "Commit sin cambiar el mensaje y push?" }
-gum confirm $pregunta --affirmative "Subir" --negative "Cancelar"    if ($LASTEXITCODE -ne 0) { return }
+    gum confirm $pregunta --affirmative "Subir" --negative "Cancelar"    
+    if ($LASTEXITCODE -ne 0) { return }
 
     if ($msg) {
         gum spin --show-error --title "Haciendo commit..." -- git commit @flags -m $msg
