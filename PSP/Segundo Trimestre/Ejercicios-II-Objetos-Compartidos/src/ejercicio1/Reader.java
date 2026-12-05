@@ -32,7 +32,7 @@ public class Reader extends Thread {
         equal = check();
       }
       System.out.println(Colors.BLUE + "Lectura " + Colors.PURPLE + i + Colors.BLUE + ": "
-          + (equal ? Colors.CYAN + "correcto" : Colors.YELLOW + "ERROR"));
+          + (equal ? Colors.GREEN + "correcto" : Colors.RED + "ERROR"));
     }
   }
 
