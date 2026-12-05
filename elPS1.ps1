@@ -91,11 +91,11 @@ gum confirm $pregunta --affirmative "Subir" --negative "Cancelar"    if ($LASTEX
     if ($LASTEXITCODE -ne 0) { return }
 
     if ($flags -contains '--amend') {
-        gum spin --show-error --spinner moon --title "Push forzado (with lease)..." -- git push --force-with-lease
+        gum spin --show-error --spinner minidot --title "Push forzado (with lease)..." -- git push --force-with-lease
     } else {
-        gum spin --show-error --spinner globe --title "Haciendo pull..." -- git pull --rebase
+        gum spin --show-error --spinner meter --title "Haciendo pull..." -- git pull --rebase
         if ($LASTEXITCODE -ne 0) { return }
-        gum spin --show-error --spinner moon --title "Haciendo push..." -- git push
+        gum spin --show-error --spinner minidot --title "Haciendo push..." -- git push
     }
     if ($LASTEXITCODE -ne 0) { return }
 
