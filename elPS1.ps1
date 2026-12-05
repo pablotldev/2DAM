@@ -81,8 +81,7 @@ function gc {
 
     git status --short
     $pregunta = if ($msg) { "Commit '$msg' y push?" } else { "Commit sin cambiar el mensaje y push?" }
-    gum confirm $pregunta
-    if ($LASTEXITCODE -ne 0) { return }
+gum confirm $pregunta --affirmative "Subir" --negative "Cancelar"    if ($LASTEXITCODE -ne 0) { return }
 
     if ($msg) {
         gum spin --show-error --title "Haciendo commit..." -- git commit @flags -m $msg
@@ -101,8 +100,19 @@ function gc {
     if ($LASTEXITCODE -ne 0) { return }
 
     $resumen = @(git show --shortstat --format='%h  %s' HEAD | Where-Object { $_ })
-    gum style --border rounded --border-foreground 212 --padding "0 2" @resumen
+    gum style --border double --border-foreground "#a6e3a1" --foreground "#cdd6f4" --bold --align center --padding "1 4" --margin "1 0" @resumen
 }
+
+# Ventana de confirmacion
+$env:GUM_CONFIRM_PROMPT_FOREGROUND     = "#89b4fa"
+$env:GUM_CONFIRM_SELECTED_BACKGROUND   = "#a6e3a1"
+$env:GUM_CONFIRM_SELECTED_FOREGROUND   = "#1e1e2e"
+$env:GUM_CONFIRM_UNSELECTED_BACKGROUND = "#313244"
+$env:GUM_CONFIRM_UNSELECTED_FOREGROUND = "#cdd6f4"
+
+# Animaciones
+$env:GUM_SPIN_SPINNER_FOREGROUND = "#f5c2e7"
+$env:GUM_SPIN_TITLE_FOREGROUND   = "#89b4fa"
 
 function p { g && c . && pnpm dev }
 
