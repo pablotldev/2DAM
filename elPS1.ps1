@@ -28,7 +28,7 @@ function c {
   if ($global:Atajos.ContainsKey($destino)) {
     $destino = $global:Atajos[$destino]
   }
-  code $destinos
+  code $destino
   
 }
 
