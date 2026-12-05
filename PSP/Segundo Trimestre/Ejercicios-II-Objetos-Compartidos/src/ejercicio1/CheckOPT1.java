@@ -1,7 +1,7 @@
 package ejercicio1;
 
-public class Check {
+public class CheckOPT1 {
 
   
-  
+
 }
