@@ -1,7 +1,29 @@
 #! Pegar en $PROFILE y cambiar alguna cosilla
 
-oh-my-posh init pwsh --config 'https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/zash.omp.json' | Invoke-Expression
-Import-Module -Name Terminal-Icons
+# --- oh-my-posh: tema en local (se descarga solo si no existe) ---
+$ompTema = "$HOME\zash.omp.json"
+if (-not (Test-Path $ompTema)) {
+    try {
+        Invoke-WebRequest 'https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/zash.omp.json' -OutFile $ompTema -ErrorAction Stop
+    } catch {
+        Write-Warning "No pude descargar el tema de oh-my-posh: $($_.Exception.Message)"
+    }
+}
+
+if (Test-Path $ompTema) {
+    oh-my-posh init pwsh --config $ompTema | Invoke-Expression
+} else {
+    oh-my-posh init pwsh | Invoke-Expression   # tema por defecto si falló la descarga
+}
+
+# --- Terminal-Icons: se carga la primera vez que usas ls ---
+Remove-Item Alias:ls -Force -ErrorAction SilentlyContinue
+function ls {
+    Remove-Item Function:\ls -ErrorAction SilentlyContinue
+    Set-Alias -Name ls -Value Get-ChildItem -Scope Global
+    Import-Module Terminal-Icons
+    Get-ChildItem @args
+}
 
 $global:Atajos = @{
 
