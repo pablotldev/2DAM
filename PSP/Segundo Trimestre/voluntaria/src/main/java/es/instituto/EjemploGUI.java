@@ -1,70 +1,64 @@
 package es.instituto;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JTextArea;
+public class EjemploGUI extends Application {
 
-public class EjemploGUI extends JFrame implements ActionListener {
-	JButton boton1, boton2;
-
-	JLabel etiqueta1, etiqueta2;
-
-	static JTextArea textArea1;
-	static JTextArea textArea2;
-
-	public EjemploGUI() {
-		//Creo la ventana
-		setTitle("SALUDO-DESPEDIDA");
-		//		super("SALUDO-DESPEDIDA");
-		setLayout(null);
-		this.setSize(400, 300);
-		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		//creo los botones
-		boton1 = new JButton("Hola");
-		boton1.setBounds(100, 50, 200, 30);
-		boton1.addActionListener(this);
-		add(boton1);
-		//boton Reanudar1
-		boton2 = new JButton("Adiós");
-		boton2.setBounds(100, 100, 200, 30);
-		boton2.addActionListener(this);
-		add(boton2);
-		//boton2.setEnabled(false);
-
-		//mensajes
-		textArea1 = new JTextArea("");
-		textArea1.setBounds(150, 150, 100, 30);
-		add(textArea1);
-
-		//Texto de los hilos
-		etiqueta1 = new JLabel("");
-		etiqueta1.setBounds(150, 200, 300, 30);
-		add(etiqueta1);
-
-	}
+	private Button boton1, boton2;
+	private Label etiqueta1;
+	private TextArea textArea1;
 
 	@Override
-	public void actionPerformed(ActionEvent e) {
-		//Se hace clic en el botón comenzar proceso
-		if (e.getSource() == boton1) {
+	public void start(Stage stage) {
+		// Pane = equivalente a setLayout(null): posicionamiento absoluto
+		Pane root = new Pane();
 
+		// Botones
+		boton1 = new Button("Hola");
+		boton1.setLayoutX(100);
+		boton1.setLayoutY(50);
+		boton1.setPrefSize(200, 30);
+		boton1.setOnAction(e -> {
 			etiqueta1.setText("Has pulsado el botón HOLA");
 			textArea1.setText("Hola");
-		}
-		if (e.getSource() == boton2) {
+		});
+
+		boton2 = new Button("Adiós");
+		boton2.setLayoutX(100);
+		boton2.setLayoutY(100);
+		boton2.setPrefSize(200, 30);
+		boton2.setOnAction(e -> {
 			etiqueta1.setText("Has pulsado el botón ADIÓS");
 			textArea1.setText("Adiós");
-		}
+		});
+
+		// Mensaje
+		textArea1 = new TextArea("");
+		textArea1.setLayoutX(150);
+		textArea1.setLayoutY(150);
+		textArea1.setPrefSize(100, 30);
+
+		// Etiqueta
+		etiqueta1 = new Label("");
+		etiqueta1.setLayoutX(150);
+		etiqueta1.setLayoutY(200);
+		etiqueta1.setPrefSize(300, 30);
+
+		root.getChildren().addAll(boton1, boton2, textArea1, etiqueta1);
+
+		// Ventana (Stage = JFrame, Scene = contenido)
+		stage.setTitle("SALUDO-DESPEDIDA");
+		stage.setScene(new Scene(root, 400, 300));
+		stage.show(); // al cerrar la ventana, la aplicación termina (como EXIT_ON_CLOSE)
 	}
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		EjemploGUI ventana = new EjemploGUI();
-		ventana.setVisible(true);
+		launch(args);
 	}
-
 }
