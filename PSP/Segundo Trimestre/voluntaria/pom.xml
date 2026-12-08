@@ -87,7 +87,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>es.instituto.EjemploGUI</mainClass>
+                    <mainClass>es.instituto.ejercicio8.Ejercicio8App</mainClass>
                 </configuration>
             </plugin>
         </plugins>
