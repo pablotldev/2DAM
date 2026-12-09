@@ -48,11 +48,11 @@ public class Cliente implements Serializable {
      * @param limiteCredito  límite de crédito concedido
      * @param nombre         nombre y apellidos del cliente
      */
-    public Cliente(String email, int id, double limiteCredito, String nombre) {
-        this.email = email;
+    public Cliente(int id, String nombre, String email, double limiteCredito) {
         this.id = id;
-        this.limiteCredito = limiteCredito;
         this.nombre = nombre;
+        this.email = email;
+        this.limiteCredito = limiteCredito;
     }
 
     /**

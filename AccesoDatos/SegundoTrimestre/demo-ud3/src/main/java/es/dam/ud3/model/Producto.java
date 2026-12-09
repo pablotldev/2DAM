@@ -1,17 +1,30 @@
 package es.dam.ud3.model;
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
+import java.beans.PropertyVetoException;
+import java.beans.VetoableChangeListener;
+import java.beans.VetoableChangeSupport;
 import java.io.Serializable;
 import java.util.Arrays;
 
 public class Producto implements Serializable { // Regla 2
+
   private static final long serialVersionUID = 1L;
 
   private int id;
   private String desc;
-  private String[] categorias = new String[0];
   // Regla 3
+  private String[] categorias = new String[0];
 
-  public Producto() { // Regla 1 -> 
+  private int stock;
+  private int stockMin;
+  private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+
+  private double pvp;
+  private final VetoableChangeSupport vcs = new VetoableChangeSupport(this);
+
+  public Producto() { // Regla 1
   }
 
   public Producto(int id, String desc) {
@@ -43,6 +56,34 @@ public class Producto implements Serializable { // Regla 2
     return categorias[i];
   }
 
+  public int getStock() {
+    return stock;
+  }
+
+  public void setStock(int stock) {
+    int before = this.stock; // 1.- Guardo el antiguo
+    this.stock = stock; // 2.- Cambio
+    pcs.firePropertyChange("Stock", before, stock); // 3.- Aviso
+  }
+
+  public int getStockMin() {
+    return stockMin;
+  }
+
+  public void setStockMin(int stockMin) {
+    this.stockMin = stockMin;
+  }
+
+  public double getPvp() {
+    return pvp;
+  }
+
+  public void setPvp(double pvp) throws PropertyVetoException {
+    double before = this.pvp;
+    vcs.fireVetoableChange("pvp", before, pvp); //* 1.- Pregunto (puede lanzar excepción)
+    this.pvp = pvp; //* 2.- Solo si nadie lo ha vetado
+  }
+
   public void setCategorias(String[] categorias) {
     this.categorias = categorias;
   }
@@ -51,9 +92,26 @@ public class Producto implements Serializable { // Regla 2
     categorias[i] = valor;
   }
 
+  public void addPropertyChangeListener(PropertyChangeListener listener) {
+    pcs.addPropertyChangeListener(listener);
+  }
+
+  public void removePropertyChangeListener(PropertyChangeListener listener) {
+    pcs.removePropertyChangeListener(listener);
+  }
+
+  public void addVetoableChangeListener(VetoableChangeListener listener) {
+    vcs.addVetoableChangeListener(listener);
+  }
+
+  public void removeVetoableChangeListener(VetoableChangeListener listener) {
+    vcs.removeVetoableChangeListener(listener);
+  }
+
   @Override
   public String toString() {
-    return id + " - " + desc + " " + Arrays.toString(categorias);
+    return "Producto [id=" + id + ", desc=" + desc + ", categorias=" + Arrays.toString(categorias) + ", stock=" + stock
+        + ", pvp=" + pvp + "]";
   }
 
 }
