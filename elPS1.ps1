@@ -153,12 +153,17 @@ function gc {
     if ($LASTEXITCODE -ne 0) { return }
 
     $esc   = [char]27
+    $azul  = "$esc[38;2;137;180;250m"
     $verde = "$esc[38;2;166;227;161m"
     $rojo  = "$esc[38;2;243;139;168m"
     $texto = "$esc[38;2;205;214;244m"
 
-    $resumen = @(git show --shortstat --format='%h  %s' HEAD | Where-Object { $_ })
-    $resumen = @($resumen | ForEach-Object {
+    $hash   = git show -s --format=%h HEAD
+    $titulo = git show -s --format=%s HEAD
+    $stat   = @(git show --shortstat --format= HEAD | Where-Object { $_ })
+
+    $resumen = @("Hash: $hash  $azul$titulo$texto")
+    $resumen += @($stat | ForEach-Object {
         $_ -replace '(\d+ insertions?\(\+\))', "$verde`$1$texto" -replace '(\d+ deletions?\(-\))', "$rojo`$1$texto"
     })
 
