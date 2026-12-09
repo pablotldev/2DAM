@@ -68,6 +68,35 @@ Register-ArgumentCompleter -CommandName c -ParameterName destino -ScriptBlock {
 
 #! 'Remove-Item Alias:gc -Force' antes de implementar el comando para eliminar el alias de powershell de Get-Content
 Remove-Item Alias:gc -Force -ErrorAction SilentlyContinue
+function Confirmar-Gc {
+    param([string]$Pregunta)
+    $esc = [char]27
+    $sel = 0   # 0 = Subir, 1 = Cancelar
+    Write-Host "$esc[38;2;137;180;250m$Pregunta$esc[0m"
+    [Console]::CursorVisible = $false
+    try {
+        while ($true) {
+            if ($sel -eq 0) { $a = "$esc[48;2;166;227;161m$esc[38;2;30;30;46m  Subir  $esc[0m" }
+            else            { $a = "$esc[48;2;49;50;68m$esc[38;2;205;214;244m  Subir  $esc[0m" }
+            if ($sel -eq 1) { $b = "$esc[48;2;243;139;168m$esc[38;2;30;30;46m  Cancelar  $esc[0m" }
+            else            { $b = "$esc[48;2;49;50;68m$esc[38;2;205;214;244m  Cancelar  $esc[0m" }
+            Write-Host -NoNewline "`r$a $b"
+            $k = [Console]::ReadKey($true)
+            switch ($k.Key) {
+                'LeftArrow'  { $sel = 0 }
+                'RightArrow' { $sel = 1 }
+                'Tab'        { $sel = 1 - $sel }
+                'S'          { Write-Host; return $true }
+                'C'          { Write-Host; return $false }
+                'Escape'     { Write-Host; return $false }
+                'Enter'      { Write-Host; return ($sel -eq 0) }
+            }
+        }
+    } finally {
+        [Console]::CursorVisible = $true
+    }
+}
+
 function gc {
     param(
         [Parameter(ValueFromRemainingArguments = $true)]
@@ -103,9 +132,10 @@ function gc {
 
     git status --short
     $pregunta = if ($msg) { "Commit '$msg' y push?" } else { "Commit sin cambiar el mensaje y push?" }
-    gum confirm $pregunta --affirmative "Subir" --negative "Cancelar"    
-    if ($LASTEXITCODE -ne 0) { return }
-
+    if (-not (Confirmar-Gc $pregunta)) {
+        gum style --foreground "#f38ba8" --bold "✘ Cancelado: no se ha hecho commit ni push."
+        return
+    }    
     if ($msg) {
         gum spin --show-error --title "Haciendo commit..." -- git commit @flags -m $msg
     } else {
@@ -122,8 +152,17 @@ function gc {
     }
     if ($LASTEXITCODE -ne 0) { return }
 
+    $esc   = [char]27
+    $verde = "$esc[38;2;166;227;161m"
+    $rojo  = "$esc[38;2;243;139;168m"
+    $texto = "$esc[38;2;205;214;244m"
+
     $resumen = @(git show --shortstat --format='%h  %s' HEAD | Where-Object { $_ })
-    gum style --border double --border-foreground "#a6e3a1" --foreground "#cdd6f4" --bold --align center --padding "1 4" --margin "1 0" @resumen
+    $resumen = @($resumen | ForEach-Object {
+        $_ -replace '(\d+ insertions?\(\+\))', "$verde`$1$texto" -replace '(\d+ deletions?\(-\))', "$rojo`$1$texto"
+    })
+
+    gum style --no-strip-ansi --border double --border-foreground "#a6e3a1" --foreground "#cdd6f4" --bold --align center --padding "1 4" --margin "1 0" @resumen
 }
 
 # Ventana de confirmacion
