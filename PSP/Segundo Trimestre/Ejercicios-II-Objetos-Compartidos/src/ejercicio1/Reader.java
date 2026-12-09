@@ -32,13 +32,14 @@ public class Reader extends Thread {
         equal = check();
       }
       System.out.println(Colors.BLUE + "Lectura " + Colors.PURPLE + i + Colors.BLUE + ": "
-          + (equal ? Colors.GREEN + "correcto" : Colors.RED + "ERROR"));
+          + (equal ? Colors.GREEN + "CORRECTO" : Colors.RED + "ERROR"));
     }
   }
 
   private boolean check() {
     int first = buffer[0];
     for (int i = 1; i < buffer.length; i++) {
+
       if (buffer[i] != first) {
         return false;
       }

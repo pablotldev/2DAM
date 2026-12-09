@@ -25,7 +25,7 @@ public class CheckOPT2 {
           equal = check();
         }
         System.out.println(Colors.BLUE + "Lectura " + Colors.PURPLE + i + Colors.BLUE + ": "
-            + (equal ? Colors.GREEN + "correcto" : Colors.RED + "ERROR"));
+            + (equal ? Colors.GREEN + "CORRECTO" : Colors.RED + "ERROR"));
       }
     });
 

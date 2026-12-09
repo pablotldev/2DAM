@@ -25,12 +25,14 @@ public class Main {
         if (!execute) {
           hilo.start();
           execute = true;
+          running = true;
         }
 
         if (opt.equalsIgnoreCase("S")) {
           if (running) {
             hilo.Suspende();
             System.out.println(Colors.PURPLE + "> Hilo suspendido");
+            running = false;
           } else {
             System.out.println(Colors.PURPLE + "> El hilo ya está suspendido");
           }
@@ -40,6 +42,7 @@ public class Main {
           if (!running) {
             hilo.Reanuda();
             System.out.println(Colors.PURPLE + "> Hilo reanudado");
+            running = true;
           } else {
             System.out.println(Colors.PURPLE + "> El hilo ya está reanudado");
           }
