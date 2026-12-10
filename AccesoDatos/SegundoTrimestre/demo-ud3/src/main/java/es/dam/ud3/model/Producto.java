@@ -60,10 +60,10 @@ public class Producto implements Serializable { // Regla 2
     return stock;
   }
 
-  public void setStock(int stock) {
-    int before = this.stock; // 1.- Guardo el antiguo
-    this.stock = stock; // 2.- Cambio
-    pcs.firePropertyChange("Stock", before, stock); // 3.- Aviso
+  public void setStock(int newStock) {
+    int oldStock = this.stock; //* 1.- Guardo el antiguo
+    this.stock = newStock; //* 2.- Cambio
+    pcs.firePropertyChange("Stock", oldStock, newStock); //* 3.- Aviso
   }
 
   public int getStockMin() {
@@ -78,10 +78,10 @@ public class Producto implements Serializable { // Regla 2
     return pvp;
   }
 
-  public void setPvp(double pvp) throws PropertyVetoException {
-    double before = this.pvp;
-    vcs.fireVetoableChange("pvp", before, pvp); //* 1.- Pregunto (puede lanzar excepción)
-    this.pvp = pvp; //* 2.- Solo si nadie lo ha vetado
+  public void setPvp(double newPvp) throws PropertyVetoException {
+    double oldPvp = this.pvp;
+    vcs.fireVetoableChange("pvp", oldPvp, newPvp); //* 1.- Pregunto (puede lanzar excepción)
+    this.pvp = newPvp; //* 2.- Solo si nadie lo ha vetado
   }
 
   public void setCategorias(String[] categorias) {

@@ -11,7 +11,7 @@ public class ValidadorPrecio implements VetoableChangeListener {
     double oldValue = (Double) evt.getOldValue();
     double newValue = (Double) evt.getNewValue();
     if (newValue < 0)
-      throw new PropertyVetoException("El precio no puede ser negativo" + newValue, evt);
+      throw new PropertyVetoException("El precio no puede ser negativo: " + newValue, evt);
 
     if (oldValue > 0 && newValue > oldValue * 1.5)
       throw new PropertyVetoException("Subida de más del 50% de " + oldValue + " a " + newValue, evt);

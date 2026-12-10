@@ -12,17 +12,17 @@ public class PruebaEventos {
     p.setStock(10);
 
     //* Oyente (listener) 1: registro de todos los cambios
-    p.addPropertyChangeListener((propertyChangeEvent) -> {
-      System.out.println(propertyChangeEvent.getPropertyName() + ": " + propertyChangeEvent.getOldValue() + " -> "
-          + propertyChangeEvent.getNewValue());
+    p.addPropertyChangeListener((evt) -> {
+      System.out.println(evt.getPropertyName() + ": " + evt.getOldValue() + " -> "
+          + evt.getNewValue());
     });
 
     //*  Listener 2: aviso si el stock baja del mínimo
-    p.addPropertyChangeListener((propertyChangeEvent) -> {
-      int nu = (Integer) propertyChangeEvent.getNewValue();
-      if (nu < p.getStockMin()) {
+    p.addPropertyChangeListener((evt) -> {
+      int newValue = (Integer) evt.getNewValue();
+      if (newValue < p.getStockMin()) {
         System.out.println(Colors.YELLOW + "¡AVISO! " + Colors.BLUE + "Stock bajo de " + Colors.BRIGHT_CYAN
-            + p.getDesc() + Colors.BLUE + ": quedan " + Colors.PURPLE + nu);
+            + p.getDesc() + Colors.BLUE + ": quedan " + Colors.PURPLE + newValue);
       }
     });
     p.setStock(5);
