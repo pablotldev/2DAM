@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">ConversorApp</string>
+    <string name="converter_title">Conversor de divisas</string>
+    <string name="eur_code" translatable="false">EUR</string>
+    <string name="usd_code" translatable="false">USD</string>
+    <string name="euro_symbol" translatable="false">€</string>
+    <string name="amount_label">Importe en euros</string>
+    <string name="amount_placeholder">0,00</string>
+    <string name="amount_hint">Usa coma o punto para los decimales.</string>
+    <string name="amount_required">Introduce un importe en euros.</string>
+    <string name="amount_invalid">Introduce un número válido, por ejemplo 12,50.</string>
+    <string name="clear_amount">Borrar</string>
+    <string name="convert">Convertir a dólares</string>
+    <string name="result_title">Importe en dólares</string>
+    <string name="result_empty">Sin resultado</string>
+    <string name="usd_amount">%1$s US$</string>
+    <string name="fixed_rate_label">Tipo de cambio fijo</string>
+    <string name="fixed_rate_value">1 EUR = %1$s USD</string>
+    <string name="copy_result">Copiar resultado</string>
+    <string name="result_copied">Resultado copiado</string>
+</resources>
