@@ -16,12 +16,13 @@ public class Producto implements Serializable { // Regla 2
   private String desc;
   // Regla 3
   private String[] categorias = new String[0];
-
   private int stock;
   private int stockMin;
-  private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-
   private double pvp;
+
+  private transient boolean modificado;
+
+  private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
   private final VetoableChangeSupport vcs = new VetoableChangeSupport(this);
 
   public Producto() { // Regla 1
@@ -56,6 +57,14 @@ public class Producto implements Serializable { // Regla 2
     return categorias[i];
   }
 
+  public void setCategorias(String[] categorias) {
+    this.categorias = categorias;
+  }
+
+  public void setCategorias(int i, String valor) {
+    categorias[i] = valor;
+  }
+
   public int getStock() {
     return stock;
   }
@@ -63,7 +72,8 @@ public class Producto implements Serializable { // Regla 2
   public void setStock(int newStock) {
     int oldStock = this.stock; //* 1.- Guardo el antiguo
     this.stock = newStock; //* 2.- Cambio
-    pcs.firePropertyChange("Stock", oldStock, newStock); //* 3.- Aviso
+    pcs.firePropertyChange("stock", oldStock, newStock); //* 3.- Aviso
+    this.modificado = true;
   }
 
   public int getStockMin() {
@@ -82,14 +92,11 @@ public class Producto implements Serializable { // Regla 2
     double oldPvp = this.pvp;
     vcs.fireVetoableChange("pvp", oldPvp, newPvp); //* 1.- Pregunto (puede lanzar excepción)
     this.pvp = newPvp; //* 2.- Solo si nadie lo ha vetado
+    this.modificado = true;
   }
 
-  public void setCategorias(String[] categorias) {
-    this.categorias = categorias;
-  }
-
-  public void setCategorias(int i, String valor) {
-    categorias[i] = valor;
+  public boolean isModificado() {
+    return modificado;
   }
 
   public void addPropertyChangeListener(PropertyChangeListener listener) {
