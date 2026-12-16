@@ -1,4 +1,4 @@
-package ejercicio2;
+package simulacion_bancaria;
 
 public class Cuenta {
 
@@ -21,11 +21,22 @@ public class Cuenta {
   }
 
   public synchronized boolean retirarSaldo(double retirarSaldo) {
-    if (saldo < retirarSaldo)
+    if (retirarSaldo < 0 || saldo < retirarSaldo)
       return false;
     saldo -= retirarSaldo;
     numero_reintegros++;
     return true;
   }
 
+  public synchronized void ingresarSaldo(double ingresarSaldo) {
+    if (ingresarSaldo < 0) {
+      return;
+    }
+    saldo += ingresarSaldo;
+  }
+
+  @Override
+  public String toString() {
+    return "Cuenta [saldo=" + saldo + ", numero_reintegros=" + numero_reintegros + "]";
+  }
 }

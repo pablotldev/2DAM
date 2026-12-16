@@ -20,11 +20,13 @@ public class Cliente extends Thread {
           if (p.getCantidad() > 0) {
             p.cogerProducto();
             System.out.println(
-                Colors.GREEN + "El cliente " + id + " ha cogido un producto. Stock restante: " + Colors.PURPLE
+                Colors.GREEN + "El cliente " + id + " ha entrado en " + Colors.BRIGHT_PURPLE + (intentoAcceso + 1)
+                    + Colors.GREEN + " intentos y ha cogido un producto. Stock restante: " + Colors.PURPLE
                     + p.getCantidad());
             return;
           } else {
-            System.out.println(Colors.YELLOW + "El cliente " + id + " ha entrado pero no queda stock");
+            System.out.println(Colors.YELLOW + "El cliente " + id + " ha entrado en "
+                + Colors.BRIGHT_PURPLE + (intentoAcceso + 1) + Colors.YELLOW + " intentos pero no queda stock");
             return;
           }
         } finally {
@@ -35,7 +37,7 @@ public class Cliente extends Thread {
             + (intentoAcceso + 1) + ")");
       }
       try {
-        sleep(5);
+        sleep(25);
       } catch (InterruptedException e) {
       }
     }
