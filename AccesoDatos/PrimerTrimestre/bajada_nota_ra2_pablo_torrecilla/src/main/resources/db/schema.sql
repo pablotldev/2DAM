@@ -23,5 +23,3 @@ DELIMITER ;
 
 -- Para dejar la BD limpia entre un alumno y otro (o al terminar):
 -- DROP TABLE IF EXISTS recarga_db.cargadores;
-
-
